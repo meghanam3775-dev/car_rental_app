@@ -1,0 +1,40 @@
+<p>View-Content : Parent component</p>
+
+<br />
+<input type="text" placeholder="enter amount" #amountInput />
+&nbsp;&nbsp;
+<button (click)="readValue()">Read Amount</button>
+<br />
+
+<!-- <button (click)="addAmount(amountInput.value)">Add Amount</button>  -->
+
+<br />
+<app-alert-component [alertTitle]="'Hello!This is demo text'">
+  <h4>Hiii</h4>
+</app-alert-component>
+
+<br />
+<br />
+<app-alert-component>
+  <br />
+  <i #alertIcon class="fa fa-user">Alert icon demo</i>
+  <p>Welcome User</p>
+</app-alert-component>
+<br />
+
+<app-alert-component [alertTitle]="'Products page list'"> </app-alert-component>
+<br />
+
+<p>
+  ngAfterViewInit: A @ViewChild reference becomes available ONLY after the view has been
+  initialized.
+  <li>gets a reference to a DOM element</li>
+  <li>gives you direct access to a child(Alert) component instance</li>
+</p>
+
+<p>
+  @ContentChild : It lets a component get a reference to projected content (an element, directive,
+  or component) that the parent passes inside ng-content
+</p>
+
+<p>ng-content : can pass HTML content, acts as container that allows data to be pushed inside it</p>

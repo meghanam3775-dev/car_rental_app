@@ -1,0 +1,14 @@
+<p>Alert : Child component</p>
+<br />
+
+<div class="alert" [ngClass]="alertColorClassName">
+  <strong>Success!</strong>
+
+  <!-- can pass HTML content, acts as container that allows data to be pushed inside it -->
+
+  <ng-content></ng-content>
+
+  {{ alertTitle }}
+</div>
+
+<button (click)="onClose()">Close</button>

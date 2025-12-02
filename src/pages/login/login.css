@@ -1,0 +1,69 @@
+/* Background full page */
+.login-container {
+  height: 100vh;
+  background: linear-gradient(135deg, #007bff, #6610f2);
+  padding: 20px;
+}
+
+/* Card design */
+.login-card {
+  width: 380px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 35px;
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  animation: fadeInUp 0.8s ease-in-out;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Icon inside Input */
+.icon-input {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 18px;
+  color: #6c757d;
+}
+
+/* Input box */
+.input-box {
+  padding-left: 40px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #ced4da;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.input-box:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+}
+
+/* Login button */
+.login-btn {
+  border-radius: 10px;
+  transition: transform 0.2s;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Mobile support */
+@media (max-width: 480px) {
+  .login-card {
+    width: 100%;
+  }
+}

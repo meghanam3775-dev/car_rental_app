@@ -1,0 +1,28 @@
+<div class="row">
+  <div class="title">
+    <p>Hello! Welcome to angular tutorial</p>
+  </div>
+  <app-my-button></app-my-button>
+</div>
+
+
+<br>
+<p>ViewEncapsulation: determines how styles defined in a
+  component affects the template and also other templates
+</p>
+<br>
+
+<h4>Real time uses</h4>
+<ul>
+  <li>Emulated : used when we want styles not to leak out</li>
+  <li>None : used to allow styles affect the other component</li>
+  <li>ShadowDom : used for true style isolation</li>
+</ul>
+
+<br>
+<p>encapsulation: ViewEncapsulation.Emulated (Default)</p>
+<p>Emulated : limits the css in component only by creating a unique identifier
+</p>
+<p>None :the css gets applied in child component also (eg: title class)
+</p>
+<p>ShadowDom : use css from component only, it will not use global styling</p>

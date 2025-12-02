@@ -1,0 +1,103 @@
+<div class="container mt-4">
+  <div class="row">
+      <!-- ========================= -->
+    <!--     Vendor List (col-8)   -->
+    <!-- ========================= -->
+
+    <div class="col-md-8 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0"><i class="fa fa-list"></i> Vendor List</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-hover table-bordered text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Vendor Name</th>
+                <th>Contact No</th>
+                <th>Email</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let vendor of vendorList; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ vendor.locationId }}</td>
+                <td>{{ vendor.locationName }}</td>
+                <td>{{ vendor.code }}</td>
+                <td>
+                  <button class="btn btn-sm btn-warning me-2"
+                    (click)="editVendor(vendor)">
+                    <i class="fa fa-edit"></i>
+                  </button>
+
+                  <button class="btn btn-sm btn-danger"
+                    (click)="deleteVendor(vendor.vendorId)">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= -->
+    <!--     Vendor Form (col-4)   -->
+    <!-- ========================= -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">
+            <i class="fa fa-bus"></i> {{ isEdit ? 'Update Vendor' : 'Add Vendor' }}
+          </h5>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="vendorForm">
+
+            <!-- Vendor Name -->
+            <div class="mb-3">
+              <label class="form-label">Vendor Name</label>
+              <input type="text" class="form-control" formControlName="vendorName"
+                     placeholder="Enter vendor name">
+            </div>
+
+            <!-- Contact No -->
+            <div class="mb-3">
+              <label class="form-label">Contact No</label>
+              <input type="text" class="form-control" formControlName="contactNo"
+                     placeholder="Enter contact number">
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label">Email ID</label>
+              <input type="email" class="form-control" formControlName="emailId"
+                     placeholder="Enter email address">
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-success" type="button"
+                      (click)="onSaveBooking()">
+                <i class="fa fa-check"></i> {{ isEdit ? 'Update' : 'Save' }}
+              </button>
+
+              <button class="btn btn-secondary" type="button"
+                      (click)="resetForm()">
+                <i class="fa fa-refresh"></i> Reset
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
